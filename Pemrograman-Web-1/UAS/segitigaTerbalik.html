@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Segitiga Terbalik - Yusnar Setiyadi</title>
+</head>
+<style>
+    #output{
+        font-size: 30px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: bold;
+    }
+</style>
+<body>
+
+<h2>Hasil Segitiga Terbalik:</h2>
+
+<pre id="output"></pre>
+
+<script>
+for (let i = 5; i >= 1; i--) {
+    let str = '';
+    for (let j = 1; j <= i * 2; j++) {
+        str += j;
+    }
+    document.getElementById('output').innerText += str + '\n';
+}
+</script>
+
+</body>
+</html>

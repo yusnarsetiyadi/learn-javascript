@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabel CSS</title>
+    <style>
+        .table{
+            border-collapse: collapse;
+        }
+        td, th {
+            border: 1px solid black;
+            text-align: center;
+            padding: 8px;
+        }
+        .th-nama{
+            color: white;
+            background-color: rgb(15, 148, 172);
+        }
+        .th-nilai{
+            color: white;
+            background-color: orange;
+        }
+        .th-css{
+            color: white;
+            background-color: brown;
+        }
+        .th-html{
+            color: white;
+            background-color: green;
+        }
+        .th-javascript{
+            color: white;
+            background-color: rgb(15, 148, 172);
+        }
+    </style>
+</head>
+<body>
+    <table class="table" >
+        <tr>
+            <th rowspan="2" class="th-nama"> Nama  </th>
+            <th colspan="3" class="th-nilai">Nilai</th>
+        </tr>
+        <tr>
+            <th class="th-html">HTML</th>
+            <th class="th-css">CSS</th>
+            <th class="th-javascript">JAVASCRIPT</t>
+        </tr>
+        <tr>
+            <td>ANDI</td>
+            <td>86</td>
+            <td>60</td>
+            <td>99</td>
+        </tr>
+        <tr>
+            <td><b>Yusnar Setiyadi</b></td>
+            <td>80</td>
+            <td>80</td>
+            <td>90</td>
+        </tr>
+        <tr>
+            <td>TUTI</td>
+            <td>77</td>
+            <td>72</td>
+            <td>60</td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        .calculator {
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            max-width: 500px;
+            margin: auto;
+            padding: 10px;
+            background-color: #f4f4f4;
+        }
+        
+        #display {
+            width: 95%;
+            margin-bottom: 10px;
+            padding: 5px;
+            font-size: 18px;
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-gap: 5px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #3498db;
+            color: #fff;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+        <div class="buttons">
+            <button onclick="clearDisplay()">C</button>
+            <button onclick="appendToDisplay('/')">/</button>
+            <button onclick="appendToDisplay('*')">*</button>
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button onclick="appendToDisplay('-')">-</button>
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button onclick="appendToDisplay('+')">+</button>
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button onclick="calculateResult()">=</button>
+            <button onclick="appendToDisplay('0')">0</button>
+            <button onclick="appendToDisplay('.')">.</button>
+        </div>
+        <center><p>Created By Muhammad Ikhsan - 211011401818</p></center>
+        <br>
+        <form action="/submit" method="post">
+            <label for="tanggal">Pilih Tanggal:</label>
+            <input type="date" id="tanggal" name="tanggal">
+            <input type="submit" value="Submit" onclick="showDateValue()">
+        </form>
+        <br>
+        <input type="file" id="imageInput" accept="image/*" onchange="handleImageChange()">
+    </div>
+    <script>
+        let display = document.getElementById('display');
+
+        function appendToDisplay(value) {
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function calculateResult() {
+            try {
+                display.value = eval(display.value);
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        function showDateValue() {
+            // Mendapatkan elemen input date
+            var dateInput = document.getElementById("tanggal");
+
+            // Mendapatkan nilai (value) dari input date
+            var selectedDate = dateInput.value;
+
+            // Menampilkan nilai ke dalam alert
+            alert("Selected Date: " + selectedDate);
+        }
+
+        function handleImageChange() {
+            // Mengambil elemen input file
+            var input = document.getElementById('imageInput');
+    
+            // Memastikan bahwa pengguna telah memilih berkas gambar
+            if (input.files && input.files[0]) {
+                var selectedImage = input.files[0];
+                // Menampilkan informasi tentang berkas gambar
+                alert('Nama Berkas: ' + selectedImage.name);
+                alert('Tipe Berkas: ' + selectedImage.type);
+                alert('Ukuran Berkas: ' + selectedImage.size + ' bytes');
+    
+                // Baca berkas gambar menggunakan FileReader jika perlu
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    // Menampilkan pratinjau gambar jika perlu
+                    var preview = document.createElement('img');
+                    preview.src = e.target.result;
+                    preview.style.maxWidth = '100%';
+                    document.body.appendChild(preview);
+                };
+                reader.readAsDataURL(selectedImage);
+            }
+        }
+    </script>
+</body>
+</html>

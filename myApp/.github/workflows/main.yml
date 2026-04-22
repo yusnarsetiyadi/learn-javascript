@@ -1,0 +1,110 @@
+name: "CI/CD"
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build & Release (Expo)
+    runs-on: macos-latest
+
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
+    steps:
+      #1 Checkout Repository
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      #2 Setup Node.js
+      - name: Set Up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      #3 Install Dependencies
+      - name: Install Dependencies
+        run: npm install
+
+      #4 Install Expo & EAS CLI
+      - name: Install Expo CLI
+        run: npm install -g expo-cli eas-cli
+
+      #5 Expo Login
+      - name: Authenticate with Expo
+        run: |
+          npx expo whoami
+
+      - name: Authenticate with EAS
+        run: |
+          npx eas whoami
+
+      #6 Android Build (APK & AAB)
+      - name: Build Android (APK & AAB)
+        run: |
+          npx eas build -p android --profile production --non-interactive --wait
+
+      #7 iOS Build
+      - name: Build iOS
+        run: |
+          npx eas build -p ios --profile production --non-interactive --wait
+
+      #8 Download Artifacts
+      - name: Download Build Artifacts
+        run: |
+          mkdir build
+          npx eas build:list --json > builds.json
+          node scripts/download-builds.js
+
+      #9 Compress iOS Build
+      - name: Compress iOS Build
+        run: |
+          cd build
+          tar -czf ios_build.tar.gz ios
+
+      #10 Upload Artifacts
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Releases
+          path: |
+            build/app-release.apk
+            build/app-release.aab
+            build/ios_build.tar.gz
+
+      #11 Extract Version
+      - name: Extract version from app.json
+        id: extract_version
+        run: |
+          version=$(node -p "require('./app.json').expo.version")
+          version="${version}-release"
+          echo "VERSION=${version}" >> $GITHUB_ENV
+
+      #12 Check if Tag Exists
+      - name: Check if Tag Exists
+        run: |
+          if git rev-parse "v${{ env.VERSION }}" >/dev/null 2>&1; then
+            echo "TAG_EXISTS=true" >> $GITHUB_ENV
+          else
+            echo "TAG_EXISTS=false" >> $GITHUB_ENV
+          fi
+
+      #13 Modify Tag if Exists
+      - name: Modify Tag
+        if: env.TAG_EXISTS == 'true'
+        run: |
+          new_version="${{ env.VERSION }}-build-${{ github.run_number }}"
+          echo "VERSION=$new_version" >> $GITHUB_ENV
+
+      #14 Create Release
+      - name: Create Release
+        uses: ncipollo/release-action@v1
+        with:
+          artifacts: "build/app-release.apk,build/app-release.aab,build/ios_build.tar.gz"
+          tag: v${{ env.VERSION }}
+          token: ${{ secrets.GITHUB_TOKEN }}
